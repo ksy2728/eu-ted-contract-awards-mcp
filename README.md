@@ -1,5 +1,13 @@
 # EU TED Contract Awards API for AI agents
 
+| Procurement question | Example | Result event budget |
+| --- | --- | ---: |
+| Who won a Polish heavy-industry award? | [One supplier](#get-one-supplier-with-a-source) | USD 0.005 |
+| Which Finnish energy contracts rank highest by EUR value in this sample? | [Three contracts](#compare-finnish-energy-contracts) | USD 0.015 |
+| Can I trace a Norwegian buyer to a supplier? | [One award](#trace-a-norwegian-buyer-to-a-supplier) | USD 0.005 |
+
+For live tenders or comprehensive spending totals, skip the paid call and search [TED](https://ted.europa.eu/) directly. [Reuse past results](#reuse-an-existing-result-without-another-actor-call) without running the Actor again.
+
 Find a selected supplier, the public buyer and the reported tender value. Follow the TED link to check the award. This repository contains examples for a paid Global Industrial Data Actor hosted on Apify. It contains no contract database and runs nothing on installation.
 
 [Browse the contracts on Apify](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database) · [Connect your AI agent](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database/api/mcp) · [Inspect the input fields](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database/input-schema)
@@ -38,3 +46,14 @@ Three returned contracts cost USD 0.015 in result events. A notice can cover mul
 ## Source checks
 
 Compare each reported amount to the original TED notice. Preserve the source URL, registry scheme, country and attribution notes. Review registry_terms_urls before redistribution. See the [source notices and reuse terms](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database#sources-and-reuse) for the Publications Office of the EU, Polish Ministry of Justice KRS, Finnish PRH and Norway's Brønnøysund Register Centre. No source agency endorses these classifications.
+
+
+## Trace a Norwegian buyer to a supplier
+
+Use this prompt after connecting. The one-result event budget is USD 0.005 at the stated price. Check the current price and any separate platform costs first.
+
+> Run jurisdictional_coquina/eu-contract-awards-supplier-database once with {"country":"NOR","limit":1,"maxEventSpendUsd":0.005}. Read only that run's results. For one returned award, show the buyer, selected supplier, each available registration reference, amount and currency, notice_id, contract_id and TED URL. If you can open the public notice, compare the parties and amount for that contract. Label each field matched, conflicting or unverified. If the source is unavailable, say so. Never treat an award value as payment. Stop on an error or empty result. Do not retry.
+
+## Reuse an existing result without another Actor call
+
+> Work only from the award rows already in this conversation. Make a supplier comparison table with one row per (notice_id, contract_id). Flag inconsistent duplicates and missing references. Keep different currencies separate. Cite the original TED links. Do not call any tools.
