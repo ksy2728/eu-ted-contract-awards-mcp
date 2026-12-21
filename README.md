@@ -1,0 +1,40 @@
+# EU TED Contract Awards API for AI agents
+
+Find a selected supplier, the public buyer and the reported tender value. Follow the TED link to check the award. This repository contains examples for a paid Global Industrial Data Actor hosted on Apify. It contains no contract database and runs nothing on installation.
+
+[Browse the contracts on Apify](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database) · [Connect your AI agent](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database/api/mcp) · [Inspect the input fields](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database/input-schema)
+
+Global Industrial Data | December 2026
+
+Research suppliers using a fixed selection of 1,008 contracts in 600 TED notices published 21 November 2024 through 18 December 2026. Buyer coverage is Poland (808), Finland (120) and Norway (80). This sample covers historical awards only. It contains just one marine contract and cannot estimate maritime market size.
+
+## Connect via Apify MCP
+
+Use this HTTP endpoint in an OAuth-compatible MCP client or merge [the JSON example](mcp.example.json) into your client settings. Apify operates the server. Review client permissions before connecting.
+
+```text
+https://mcp.apify.com/?tools=jurisdictional_coquina/eu-contract-awards-supplier-database,get-actor-run,get-dataset-items
+```
+
+| Example input | Maximum contracts | Result event budget |
+| --- | ---: | ---: |
+| [Polish heavy industry](poland-one.json) | 1 | USD 0.005 |
+| [Finnish energy, ranked by EUR value](finland-three.json) | 3 | USD 0.015 |
+
+## Get one supplier with a source
+
+1. Open the MCP link above and sign in to Apify through your MCP client using OAuth. For clients with an mcpServers configuration, merge the entry from mcp.example.json into your configuration. The example requests the awards Actor and two tools to check its run and read its results. Only read the run and dataset created for your request. Do not paste credentials into prompts.
+2. Check the current price before approving a run. At USD 0.005 per returned contract, the first example allows one result event. Check platform costs separately. Alternatively paste the JSON into the Actor's Input tab.
+3. Copy this prompt into your connected client.
+
+> Use only jurisdictional_coquina/eu-contract-awards-supplier-database (Actor ID c4uPWClvyTcGtT7EG). Run once with {"country": "POL", "sector": "HEAVY_INDUSTRY", "limit": 1, "maxEventSpendUsd": 0.005}. Use the returned rows or read that run's default dataset after success. Show buyer, selected supplier, reported tender value, original currency, registration references and TED source URL. Mark missing fields unknown. If empty or failed, stop without retrying. Do not run another page.
+
+## Compare Finnish energy contracts
+
+> Use only jurisdictional_coquina/eu-contract-awards-supplier-database. Run once with {"country": "FIN", "sector": "ENERGY_POWER", "currency": "EUR", "sort": "amountDesc", "limit": 3, "maxEventSpendUsd": 0.015}. Use the returned rows or read that run's default dataset after success. Rank up to three contracts by reported EUR tender value within this sample. Include buyer, selected supplier, contract ID and a TED link for each. Do not infer payments or repeat the call.
+
+Three returned contracts cost USD 0.015 in result events. A notice can cover multiple contracts. Use notice_id and contract_id together. Before repeating any call, reconcile the dataset and RECEIPT in the run key-value store. Repeated calls can charge again.
+
+## Source checks
+
+Compare each reported amount to the original TED notice. Preserve the source URL, registry scheme, country and attribution notes. Review registry_terms_urls before redistribution. See the [source notices and reuse terms](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database#sources-and-reuse) for the Publications Office of the EU, Polish Ministry of Justice KRS, Finnish PRH and Norway's Brønnøysund Register Centre. No source agency endorses these classifications.

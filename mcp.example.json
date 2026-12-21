@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "eu-ted-awards": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=jurisdictional_coquina/eu-contract-awards-supplier-database,get-actor-run,get-dataset-items"
+    }
+  }
+}

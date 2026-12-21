@@ -1,0 +1,8 @@
+{
+  "country": "FIN",
+  "sector": "ENERGY_POWER",
+  "currency": "EUR",
+  "sort": "amountDesc",
+  "limit": 3,
+  "maxEventSpendUsd": 0.015
+}
