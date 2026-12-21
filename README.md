@@ -1,5 +1,15 @@
 # EU TED Contract Awards API for AI agents
 
+**Free preview · Finnish power transformers**
+
+Fingrid Oyj selected Hitachi Energy Finland Oy. The reported tender value was **EUR 51,282,000**. This figure does not establish how much the buyer paid. [Check the original TED notice, section 6.1.2](https://ted.europa.eu/et/notice/294096-2026/pdf#page=4) without an Apify account or a paid call.
+
+The [Finnish energy query](finland-three.json) matches 82 contracts in the December 2026 snapshot. This award ranks first by EUR tender value. The paid query returns up to three rows for comparison. [Open the Actor on Apify](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database) to review pricing before running it.
+
+Source: European Union, Publications Office of the European Union, TED notice 294096-2026. This summary selects award facts and reformats the amount.
+
+## Choose a query
+
 | Procurement question | Example | Result event budget |
 | --- | --- | ---: |
 | Who won a Polish heavy-industry award? | [One supplier](#get-one-supplier-with-a-source) | USD 0.005 |
