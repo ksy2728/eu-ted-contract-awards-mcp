@@ -1,5 +1,7 @@
 # EU TED Contract Awards API for AI agents
 
+[Preview a real award and build your first query](https://global-industrial-data-awards.ksy2728.chatgpt.site/) · No sign-in or paid call required for the preview.
+
 **Free preview · Finnish power transformers**
 
 Fingrid Oyj selected Hitachi Energy Finland Oy. The reported tender value was **EUR 51,282,000**. This figure does not establish how much the buyer paid. [Check the original TED notice, section 6.1.2](https://ted.europa.eu/et/notice/294096-2026/pdf#page=4) without an Apify account or a paid call.
