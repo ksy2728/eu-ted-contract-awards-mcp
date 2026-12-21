@@ -1,0 +1,27 @@
+name: Publish EU TED awards to MCP Registry
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+concurrency: publish-eu-ted-awards
+jobs:
+  publish:
+    if: github.repository == 'ksy2728/eu-ted-contract-awards-mcp' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify publisher and publish with GitHub OIDC
+        run: |
+          set -euo pipefail
+          base=https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1
+          file=mcp-publisher_linux_amd64.tar.gz
+          curl -fsSL "$base/$file" -o "$file"
+          curl -fsSL "$base/$file.sigstore.json" -o bundle.json
+          cosign verify-blob --bundle bundle.json --certificate-identity 'https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/v1.8.1' --certificate-oidc-issuer https://token.actions.githubusercontent.com "$file"
+          tar xzf "$file" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
