@@ -69,3 +69,10 @@ Use this prompt after connecting. The one-result event budget is USD 0.005 at th
 ## Reuse an existing result without another Actor call
 
 > Work only from the award rows already in this conversation. Make a supplier comparison table with one row per (notice_id, contract_id). Flag inconsistent duplicates and missing references. Keep different currencies separate. Cite the original TED links. Do not call any tools.
+
+## EU procurement research with MCP
+
+[Connect Gemini CLI, OpenCode, VS Code, Codex CLI or Claude Code](https://global-industrial-data-awards.ksy2728.chatgpt.site/agent/#clients). Review the Apify permissions and confirm a spending limit before fetching awards.
+
+[Check CPV coverage](https://global-industrial-data-awards.ksy2728.chatgpt.site/cpv-coverage/) or [browse industrial sectors](https://global-industrial-data-awards.ksy2728.chatgpt.site/industries/) before a paid request. The public sample covers 1,008 records from Poland, Finland and Norway. Multiple CPV codes can describe the same contract. Use the notice and contract IDs to identify rows and check revisions before adding values.
+
