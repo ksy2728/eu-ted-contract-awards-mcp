@@ -2,6 +2,14 @@
 
 [Preview a real award and build your first query](https://global-industrial-data-awards.ksy2728.chatgpt.site/) · No sign-in or paid call required for the preview.
 
+## Which suppliers won transformer contracts in Europe?
+
+[Compare Poland, Finland and Norway for free](https://global-industrial-data-awards.ksy2728.chatgpt.site/transformer-suppliers/?utm_source=github&utm_medium=readme&utm_campaign=transformers). The December 2026 sample contains 34 contract records from 24 TED notices tagged CPV 31170000. Poland has 26 records and 13 suppliers, Finland has seven records and three suppliers, and Norway has one record and one supplier. A notice can cover other equipment.
+
+**Try one result.** Choose a country, copy the input and open Apify. Replace the example in the JSON editor and review the price before starting. The one-row input caps result charges at US$0.005. Separate platform costs may apply. [Download the free counts and inputs](https://global-industrial-data-awards.ksy2728.chatgpt.site/transformer-suppliers/coverage.json).
+
+The Fingrid example below uses a broader code and falls outside these 34 records.
+
 **Free preview · Finnish power transformers**
 
 Fingrid Oyj selected Hitachi Energy Finland Oy. The reported tender value was **EUR 51,282,000**. This figure does not establish how much the buyer paid. [Check the original TED notice, section 6.1.2](https://ted.europa.eu/et/notice/294096-2026/pdf#page=4) without an Apify account or a paid call.
@@ -75,4 +83,3 @@ Use this prompt after connecting. The one-result event budget is USD 0.005 at th
 [Connect Gemini CLI, OpenCode, VS Code, Codex CLI or Claude Code](https://global-industrial-data-awards.ksy2728.chatgpt.site/agent/#clients). Review the Apify permissions and confirm a spending limit before fetching awards.
 
 [Check CPV coverage](https://global-industrial-data-awards.ksy2728.chatgpt.site/cpv-coverage/) or [browse industrial sectors](https://global-industrial-data-awards.ksy2728.chatgpt.site/industries/) before a paid request. The public sample covers 1,008 records from Poland, Finland and Norway. Multiple CPV codes can describe the same contract. Use the notice and contract IDs to identify rows and check revisions before adding values.
-
