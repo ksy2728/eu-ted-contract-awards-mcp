@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gid-specialties-paid": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=jurisdictional_coquina/european-transformer-awards-intelligence,jurisdictional_coquina/european-power-cable-awards-intelligence,get-actor-run,get-dataset-items"
+    }
+  }
+}

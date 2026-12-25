@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gid-capped-runs-paid": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,get-actor-run,get-dataset-items,get-key-value-store-record,fetch-actor-details"
+    }
+  }
+}

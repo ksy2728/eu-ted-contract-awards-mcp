@@ -2,6 +2,37 @@
 
 [Preview a real award and build your first query](https://global-industrial-data-awards.ksy2728.chatgpt.site/) · No sign-in or paid call required for the preview.
 
+## Three historical procurement products (December 2026)
+
+Global Industrial Data offers three selected historical TED award research products. They may overlap and must not be summed as unique contracts. No product provides live tenders, complete market coverage or proof of payment.
+
+| Product | Verified selected scope | Free source evidence | Apify product |
+| --- | --- | --- | --- |
+| EU TED contract awards | 1,008 contracts from 600 notices in Poland, Finland and Norway | [Preview](https://global-industrial-data-awards.ksy2728.chatgpt.site/#try) | [Actor](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database) |
+| Transformer awards & supplier intelligence | 39 contracts; 12 buyer–supplier relationships in Poland and Finland | [Free evidence CSV and query](https://global-industrial-data-awards.ksy2728.chatgpt.site/transformer-intelligence/) | [Actor](https://apify.com/jurisdictional_coquina/european-transformer-awards-intelligence) |
+| Power cable awards & supplier intelligence | 28 contracts; 15 supplier/CPV portfolios in Poland | [Free evidence CSV and query](https://global-industrial-data-awards.ksy2728.chatgpt.site/power-cable-intelligence/) | [Actor](https://apify.com/jurisdictional_coquina/european-power-cable-awards-intelligence) |
+
+The 34 CPV 31170000 records discussed later are a broader general Actor sample, distinct from the 39-contract specialty product. See the separate data scope and billing unit.
+
+### Step 1 — discover without a paid run
+
+Connect the [discovery-only MCP example](mcp.discovery.example.json) using Apify’s official hosted endpoint. It exposes `fetch-actor-details` and `search-actors` only, no Actor execution. Apify documents that these discovery tools do not require an account. Ask for an exact Actor name, declared pricing and schemas. No credential is embedded.
+
+The three exact Actor names returned details successfully in a read-only public MCP metadata check. New specialty Store search listing may take time; use the exact direct product links, not a claim of search ranking. Connecting an MCP server is not a paid Actor run.
+
+### Step 2 — only after the buyer approves a paid call
+
+Use the [specific specialty Actor connection](mcp.specialties.example.json) if you want those two Actor tools, plus run and dataset readers. You must authenticate via your own Apify account. Check that your tool exposes a separate platform cost cap; if it does not, use the Apify Console or [capped-run connection](mcp.capped-run.example.json). The latter is a generic Apify tool, not a host-enforced product allowlist; restrict your agent to the two specified names and review permissions. In the MCP client, disable automatic tool calls and require consent.
+
+The following **request templates are not executed when downloaded**. Only after separate buyer authorization for the requested paid call, inspect the authenticated `call-actor` schema, verify the current price and input schema, and send the arguments for **one** run. The examples set a $0.005 result-event limit, a separate $0.01 platform run cap in `callOptions.maxTotalChargeUsd`, and the optional `expectedPlatformCapUsd` diagnostic. If the platform cap does not match, the Actor must stop before delivering/charging rows. The diagnostic does not set the actual platform cap. Do not retry or repeat automatically.
+
+- [One Polish transformer relationship](transformer-one.capped.json): filters CPV prefix 3117, asks for one of 10 locally matched groups (37 historical source records).
+- [One Polish medium-voltage cable portfolio](cable-one.capped.json): filters CPV prefix 31321220, asks for one of 3 locally matched groups (9 historical source records).
+
+The current event price is $0.005 per delivered analytical result, which can group multiple source contracts. Separate post-run storage costs may apply; $0.01 is not a guarantee of all account-level charges. Verify the actual run and read only its own default dataset. Use the source links to distinguish contracts, notices, original currency and reported tender amounts. Historical content only. Do not paste credentials into prompts. This is configuration and schema validation, not evidence of a newly executed paid test.
+
+Official documentation: [Apify MCP server](https://docs.apify.com/mcp), [Apify Store](https://docs.apify.com/actors/store).
+
 ## Which suppliers won transformer contracts in Europe?
 
 [Compare Poland, Finland and Norway for free](https://global-industrial-data-awards.ksy2728.chatgpt.site/transformer-suppliers/?utm_source=github&utm_medium=readme&utm_campaign=transformers). The December 2026 sample contains 34 contract records from 24 TED notices tagged CPV 31170000. Poland has 26 records and 13 suppliers, Finland has seven records and three suppliers, and Norway has one record and one supplier. A notice can cover other equipment.

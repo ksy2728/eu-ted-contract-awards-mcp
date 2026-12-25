@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gid-discovery-readonly": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,search-actors"
+    }
+  }
+}

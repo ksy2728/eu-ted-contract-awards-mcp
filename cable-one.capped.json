@@ -1,0 +1,17 @@
+{
+  "actor": "jurisdictional_coquina/european-power-cable-awards-intelligence",
+  "input": {
+    "mode": "intelligence",
+    "buyerCountry": "POL",
+    "cpvPrefix": "31321220",
+    "limit": 1,
+    "maxEventSpendUsd": 0.005,
+    "expectedPlatformCapUsd": 0.01
+  },
+  "callOptions": {
+    "maxTotalChargeUsd": 0.01,
+    "memory": 1024,
+    "timeout": 60
+  },
+  "waitSecs": 30
+}
