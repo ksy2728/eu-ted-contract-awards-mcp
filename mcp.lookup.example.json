@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gid-company-lookup": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=jurisdictional_coquina/european-industrial-company-supplier-lookup,get-actor-run,get-dataset-items"
+    }
+  }
+}

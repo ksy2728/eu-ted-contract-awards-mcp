@@ -1,0 +1,8 @@
+{
+  "query": "0000062242",
+  "country": "POL",
+  "role": "supplier",
+  "limit": 1,
+  "maxEventSpendUsd": 0.003,
+  "offset": 0
+}

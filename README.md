@@ -2,23 +2,34 @@
 
 [Preview a real award and build your first query](https://global-industrial-data-awards.ksy2728.chatgpt.site/) · No sign-in or paid call required for the preview.
 
-## Three historical procurement products (December 2026)
+## Four historical procurement products (December 2026)
 
-Global Industrial Data offers three selected historical TED award research products. They may overlap and must not be summed as unique contracts. No product provides live tenders, complete market coverage or proof of payment.
+Global Industrial Data offers four selected historical TED award and supplier research products. They may overlap and must not be summed as unique contracts. No product provides live tenders, complete market coverage or proof of payment.
 
 | Product | Verified selected scope | Free source evidence | Apify product |
 | --- | --- | --- | --- |
 | EU TED contract awards | 1,008 contracts from 600 notices in Poland, Finland and Norway | [Preview](https://global-industrial-data-awards.ksy2728.chatgpt.site/#try) | [Actor](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database) |
 | Transformer awards & supplier intelligence | 39 contracts; 12 buyer–supplier relationships in Poland and Finland | [Free evidence CSV and query](https://global-industrial-data-awards.ksy2728.chatgpt.site/transformer-intelligence/) | [Actor](https://apify.com/jurisdictional_coquina/european-transformer-awards-intelligence) |
 | Power cable awards & supplier intelligence | 28 contracts; 15 supplier/CPV portfolios in Poland | [Free evidence CSV and query](https://global-industrial-data-awards.ksy2728.chatgpt.site/power-cable-intelligence/) | [Actor](https://apify.com/jurisdictional_coquina/european-power-cable-awards-intelligence) |
+| Historical industrial company & supplier lookup | 589 historical entities linked to selected Polish, Finnish and Norwegian TED awards | [Free entity JSON](https://global-industrial-data-awards.ksy2728.chatgpt.site/industrial-company-lookup/sample.json) | [Actor](https://apify.com/jurisdictional_coquina/european-industrial-company-supplier-lookup) |
 
 The 34 CPV 31170000 records discussed later are a broader general Actor sample, distinct from the 39-contract specialty product. See the separate data scope and billing unit.
+
+## Verify one transformer supplier for free
+
+[Follow the worked supplier-verification case](https://global-industrial-data-awards.ksy2728.chatgpt.site/supplier-verification/). Match the historical selected supplier in the TED award excerpt to the same legal name and national registry ID in the entity excerpt (Polish KRS 0000062242, TED notice 851513-2026). Review the two static files and original notice without payment or signing in. The reported tender amount is not a payment, the evidence is historical, and the matching records are not total-market counts.
+
+### Optional one-result lookup using your own Apify account
+
+Use the [lookup-only MCP configuration](mcp.lookup.example.json) and [one-entity input](lookup-one.json) after reviewing permissions and current prices. The input filters historical suppliers by exact national registry identifier, limits results to one entity and sets a $0.003 result-event input cap. It has been checked against the publicly declared input schema; no paid run was performed to prepare it. Set a **separate** platform maximum charge in the client or Apify Console before running. Do not assume that the input cap covers every platform fee. Ask the customer to authorize any paid run, then make at most one run. Reuse only that run's own result; no automatic retry. The example is not a live certification or proof a new paid query returns the sample.
+
+The company lookup is published at its direct Actor URL, but as of 26 December 2026 Store listing checks are still pending. The [official MCP Registry 1.1.0 configuration](server.json) remains the existing three-product connection. This fourth product has a separate example; it is not yet included in the registered endpoint.
 
 ### Step 1 — discover without a paid run
 
 Connect the [discovery-only MCP example](mcp.discovery.example.json) using Apify’s official hosted endpoint. It exposes `fetch-actor-details` and `search-actors` only, no Actor execution. Apify documents that these discovery tools do not require an account. Ask for an exact Actor name, declared pricing and schemas. No credential is embedded.
 
-The three exact Actor names returned details successfully in a read-only public MCP metadata check. New specialty Store search listing may take time; use the exact direct product links, not a claim of search ranking. Connecting an MCP server is not a paid Actor run.
+The three original exact Actor names and the separate company lookup Actor returned details in read-only public MCP metadata checks. New specialty Store search listing may take time; use the exact direct product links, not a claim of search ranking. Connecting an MCP server is not a paid Actor run.
 
 ### Step 2 — only after the buyer approves a paid call
 
@@ -59,7 +70,7 @@ Source: European Union, Publications Office of the European Union, TED notice 29
 
 For live tenders or comprehensive spending totals, skip the paid call and search [TED](https://ted.europa.eu/) directly. [Reuse past results](#reuse-an-existing-result-without-another-actor-call) without running the Actor again.
 
-Find a selected supplier, the public buyer and the reported tender value. Follow the TED link to check the award. This repository contains examples for a paid Global Industrial Data Actor hosted on Apify. It contains no contract database and runs nothing on installation.
+Find a selected supplier, the public buyer and the reported tender value. Follow the TED link to check the award. This repository contains examples for paid Global Industrial Data Actors hosted on Apify. It contains no contract database and runs nothing on installation.
 
 [Browse the contracts on Apify](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database) · [Connect your AI agent](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database/api/mcp) · [Inspect the input fields](https://apify.com/jurisdictional_coquina/eu-contract-awards-supplier-database/input-schema)
 
