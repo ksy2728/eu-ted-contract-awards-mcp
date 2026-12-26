@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gid-lookup-capped": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,get-actor-run,get-dataset-items"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actor": "gRwgDFtYdhU3C7Dve",
+  "input": {
+    "query": "0000062242",
+    "country": "POL",
+    "role": "supplier",
+    "limit": 1,
+    "maxEventSpendUsd": 0.003,
+    "offset": 0
+  },
+  "waitSecs": 15,
+  "callOptions": {
+    "memory": 1024,
+    "timeout": 60,
+    "maxTotalChargeUsd": 0.01
+  }
+}
