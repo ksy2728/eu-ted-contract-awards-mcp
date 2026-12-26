@@ -27,13 +27,13 @@ Use the [lookup-only MCP configuration](mcp.lookup.example.json) and [one-entity
 
 Use the optional [generic capped-call MCP configuration](mcp.lookup.capped.example.json) and [complete one-entity call-actor arguments](lookup-one.capped.json). The generic call-actor tool is **not** an Actor allowlist; review permissions and authorize only Actor ID `gRwgDFtYdhU3C7Dve`. If your client cannot restrict the request to that ID, set the separate platform cap, or ask for your approval before a paid run, do not execute. The argument JSON sets one entity, a USD 0.003 result-event input cap, and `callOptions.maxTotalChargeUsd: 0.01` for the platform pay-per-event cap, not an all-cost guarantee. Check current pricing and any account or storage fees. Execute at most once after approval, then read only that run's own result. If still pending, check the same run; on error or empty output, stop without retrying or paginating. The exact-ID input and generic tool arguments passed schema checks. A prior owned-account MCP test verified the platform cap using a different input; this is not evidence of a new successful paid lookup or of external customer authentication.
 
-The company lookup is published at its direct Actor URL, but as of 26 December 2026 Store listing checks are still pending. The [official MCP Registry 1.1.0 configuration](server.json) remains the existing three-product connection. This fourth product has a separate example; it is not yet included in the registered endpoint.
+All four products are listed on Apify Store. The [MCP Registry 1.2.0 configuration](server.json) includes company lookup alongside historical awards, transformers and power cables. Refresh your client configuration if you still see only three products. The lookup-only example remains available.
 
 ### Step 1 — discover without a paid run
 
 Connect the [discovery-only MCP example](mcp.discovery.example.json) using Apify’s official hosted endpoint. It exposes `fetch-actor-details` and `search-actors` only, no Actor execution. Apify documents that these discovery tools do not require an account. Ask for an exact Actor name, declared pricing and schemas. No credential is embedded.
 
-The three original exact Actor names and the separate company lookup Actor returned details in read-only public MCP metadata checks. New specialty Store search listing may take time; use the exact direct product links, not a claim of search ranking. Connecting an MCP server is not a paid Actor run.
+[Check one transformer supplier against a historical register excerpt](https://global-industrial-data-awards.ksy2728.chatgpt.site/supplier-verification/?utm_source=github&utm_medium=readme&utm_campaign=gid62) before running a paid query. Compare the legal name, registry ID and TED notice link for free. Connecting the MCP server does not run a paid Actor.
 
 ### Step 2 — only after the buyer approves a paid call
 
